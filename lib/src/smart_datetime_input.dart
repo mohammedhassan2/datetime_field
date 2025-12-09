@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Specifies the display mode of the [DateTimeField].
+/// Specifies the display mode of the [SmartDateTimeField].
 enum DateTimeMode {
   /// Displays date segments only (Year, Month, Day).
   date(Icons.calendar_today_rounded),
@@ -28,7 +28,7 @@ enum DateFieldOrder {
   ymd,
 }
 
-/// Holds the text labels used for hints and tooltips in [DateTimeField].
+/// Holds the text labels used for hints and tooltips in [SmartDateTimeField].
 ///
 /// Use this class to provide custom localization or translation.
 class DateTimeLabels {
@@ -90,24 +90,24 @@ class DateTimeLabels {
   int get hashCode => Object.hash(hintDay, hintMonth, hintYear, hintHour, hintMinute);
 }
 
-/// An [InheritedWidget] that provides global configuration for [DateTimeField] widgets.
+/// An [InheritedWidget] that provides global configuration for [SmartDateTimeField] widgets.
 ///
 /// Use this to apply a common set of labels (e.g., localization) to all fields in the app.
-class DateTimeFieldTheme extends InheritedWidget {
-  /// The labels to be used by descendant [DateTimeField] widgets.
+class SmartDateTimeFieldTheme extends InheritedWidget {
+  /// The labels to be used by descendant [SmartDateTimeField] widgets.
   final DateTimeLabels labels;
 
-  const DateTimeFieldTheme({super.key, required this.labels, required super.child});
+  const SmartDateTimeFieldTheme({super.key, required this.labels, required super.child});
 
   /// Retrieves the nearest [DateTimeLabels] from the widget tree, if available.
   static DateTimeLabels? of(BuildContext context) {
-    final DateTimeFieldTheme? result =
-        context.dependOnInheritedWidgetOfExactType<DateTimeFieldTheme>();
+    final SmartDateTimeFieldTheme? result =
+        context.dependOnInheritedWidgetOfExactType<SmartDateTimeFieldTheme>();
     return result?.labels;
   }
 
   @override
-  bool updateShouldNotify(DateTimeFieldTheme oldWidget) {
+  bool updateShouldNotify(SmartDateTimeFieldTheme oldWidget) {
     return labels != oldWidget.labels;
   }
 }
@@ -118,12 +118,12 @@ class DateTimeFieldTheme extends InheritedWidget {
 /// (automatically jumping between segments) or via a standard picker dialog.
 ///
 /// It supports validation, custom formatting, localization, and pasting.
-class DateTimeField extends FormField<DateTime> {
-  /// Creates a [DateTimeField].
+class SmartDateTimeField extends FormField<DateTime> {
+  /// Creates a [SmartDateTimeField].
   ///
   /// The [mode] parameter is required and determines whether the field handles
   /// dates, times, or both.
-  DateTimeField({
+  SmartDateTimeField({
     super.key,
     super.enabled,
     super.validator,
@@ -147,7 +147,7 @@ class DateTimeField extends FormField<DateTime> {
   }) : super(
           autovalidateMode: autovalidateMode ?? AutovalidateMode.disabled,
           builder: (FormFieldState<DateTime> state) {
-            return _DateTimeFieldBody(
+            return SmartDateTimeFieldBody(
               mode: mode,
               state: state,
               onChanged: onChanged,
@@ -170,7 +170,7 @@ class DateTimeField extends FormField<DateTime> {
         );
 }
 
-class _DateTimeFieldBody extends StatefulWidget {
+class SmartDateTimeFieldBody extends StatefulWidget {
   final DateTimeMode mode;
   final FormFieldState<DateTime> state;
   final ValueChanged<DateTime?>? onChanged;
@@ -189,7 +189,8 @@ class _DateTimeFieldBody extends StatefulWidget {
   final String timeSeparator;
   final DateTimeLabels? labels;
 
-  const _DateTimeFieldBody({
+  const SmartDateTimeFieldBody({
+    super.key,
     required this.mode,
     required this.state,
     required this.decoration,
@@ -210,10 +211,10 @@ class _DateTimeFieldBody extends StatefulWidget {
   });
 
   @override
-  _DateTimeFieldBodyState createState() => _DateTimeFieldBodyState();
+  SmartDateTimeFieldBodyState createState() => SmartDateTimeFieldBodyState();
 }
 
-class _DateTimeFieldBodyState extends State<_DateTimeFieldBody> {
+class SmartDateTimeFieldBodyState extends State<SmartDateTimeFieldBody> {
   static const int _idxDay = 0;
   static const int _idxMonth = 1;
   static const int _idxYear = 2;
@@ -225,7 +226,7 @@ class _DateTimeFieldBodyState extends State<_DateTimeFieldBody> {
   bool _isFocused = false;
 
   DateTimeLabels get _effectiveLabels {
-    return widget.labels ?? DateTimeFieldTheme.of(context) ?? const DateTimeLabels();
+    return widget.labels ?? SmartDateTimeFieldTheme.of(context) ?? const DateTimeLabels();
   }
 
   @override
@@ -253,7 +254,7 @@ class _DateTimeFieldBodyState extends State<_DateTimeFieldBody> {
   }
 
   @override
-  void didUpdateWidget(covariant _DateTimeFieldBody oldWidget) {
+  void didUpdateWidget(covariant SmartDateTimeFieldBody oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.state.value != oldWidget.state.value) {
       _initializeValues(widget.state.value);

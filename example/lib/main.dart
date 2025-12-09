@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:datetime_field/datetime_field.dart';
+import 'package:smart_datetime_input/smart_datetime_input.dart';
 
 void main() {
   runApp(const MyApp());
