@@ -3,6 +3,8 @@
 [![pub package](https://img.shields.io/pub/v/datetime_field.svg)](https://pub.dev/packages/datetime_field)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+![Demo](demo.gif)
+
 A highly customizable, segmented, and editable text field for **Date**, **Time**, and **DateTime** input in Flutter.
 
 Instead of forcing users to scroll through picker dialogs only, `datetime_field` lets them **type** the value directly with a smooth experience (auto-jump between segments, backspace navigation, validation, and smart paste) while still supporting the standard Material date/time pickers.
