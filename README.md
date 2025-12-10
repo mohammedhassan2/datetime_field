@@ -86,7 +86,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  datetime_field: ^0.0.1
+  smart_datetime_input: ^0.0.1
 ```
 
 Then run:
