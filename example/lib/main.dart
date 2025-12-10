@@ -58,7 +58,7 @@ class _ExampleHomeState extends State<ExampleHome> {
               // 1. Basic Example (Date Only)
               // ---------------------------------------------------------
               const SectionTitle("1. Basic Date Input"),
-              DateTimeField(
+              SmartDateTimeField(
                 mode: DateTimeMode.date,
                 decoration: const InputDecoration(
                   labelText: 'Enter Date',
@@ -80,7 +80,7 @@ class _ExampleHomeState extends State<ExampleHome> {
               // 2. Validation & Time (Required)
               // ---------------------------------------------------------
               const SectionTitle("2. Validation (Date & Time)"),
-              DateTimeField(
+              SmartDateTimeField(
                 mode: DateTimeMode.dateTime,
                 decoration: const InputDecoration(
                   labelText: 'Meeting Time',
@@ -102,11 +102,11 @@ class _ExampleHomeState extends State<ExampleHome> {
               // ---------------------------------------------------------
               const SectionTitle("3. Arabic Theme & Styling"),
               // Wrapping this section with a Theme to show localization
-              DateTimeFieldTheme(
+              SmartDateTimeFieldTheme(
                 labels: const DateTimeLabels.arabic(),
                 child: Directionality(
                   textDirection: TextDirection.rtl,
-                  child: DateTimeField(
+                  child: SmartDateTimeField(
                     mode: DateTimeMode.date,
                     dateSeparator: "-", // Custom separator
                     decoration: const InputDecoration(
@@ -115,7 +115,7 @@ class _ExampleHomeState extends State<ExampleHome> {
                     ),
                   ),
                 ),
-              ),  
+              ),
 
               const SizedBox(height: 30),
 
@@ -123,7 +123,7 @@ class _ExampleHomeState extends State<ExampleHome> {
               // 4. Time Only (Custom Colors)
               // ---------------------------------------------------------
               const SectionTitle("4. Time Only (Custom Style)"),
-              DateTimeField(
+              SmartDateTimeField(
                 mode: DateTimeMode.time,
                 showPickerIcon: false, // Hide icon, let user type only
                 style: const TextStyle(
