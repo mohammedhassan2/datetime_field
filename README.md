@@ -78,6 +78,7 @@ Instead of forcing users to scroll through picker dialogs only, `datetime_field`
   * `clearable` → optional clear (X) icon to reset the value.
   * `showPickerIcon` → toggle calendar/clock icon visibility.
 
+* **NEW:** Support for custom widget separators (e.g. Icons, SizedBox) via `dateSeparatorWidget` and `timeSeparatorWidget`.
 ---
 
 ## 📦 Installation
@@ -86,7 +87,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  smart_datetime_input: ^0.0.1
+  smart_datetime_input: ^0.0.4
 ```
 
 Then run:
@@ -103,7 +104,7 @@ flutter pub get
 
 ```dart
 import 'package:flutter/material.dart';
-import 'package:datetime_field/datetime_field.dart';
+import 'package:smart_datetime_input/smart_datetime_input.dart';
 
 class Example extends StatelessWidget {
   const Example({super.key});
@@ -180,6 +181,24 @@ DateTimeField(
 * Picker icon will show date picker first, then time picker.
 
 ---
+
+---
+
+## 🎨 Advanced Styling (Custom Separators)
+
+You can replace the standard text separators with any widget, such as icons or custom spacing.
+
+```dart
+SmartDateTimeField(
+  mode: DateTimeMode.date,
+  // Use an Icon as a separator
+  dateSeparatorWidget: const Icon(Icons.arrow_right, size: 16, color: Colors.grey),
+  decoration: const InputDecoration(
+    labelText: 'Custom Separators',
+    border: OutlineInputBorder(),
+  ),
+);
+```
 
 ## ✅ Validation
 
@@ -463,7 +482,8 @@ DateTimeField({
 | `timeSeparator`    | `String`                        | `':'`                                   | Separator between time segments.                                     |
 | `labels`           | `DateTimeLabels?`               | `null`                                  | Custom labels for hints and tooltips (fallback to theme or English). |
 | `autovalidateMode` | `AutovalidateMode?`             | `AutovalidateMode.disabled`             | Standard Flutter form autovalidation mode.                           |
-
+| `dateSeparatorWidget` | `Widget?` | `null` | **(New)** Custom widget displayed between date segments. Takes precedence over `dateSeparator`. |
+| `timeSeparatorWidget` | `Widget?` | `null` | **(New)** Custom widget displayed between time segments. Takes precedence over `timeSeparator`. |
 ---
 
 ## 🤝 Contribution

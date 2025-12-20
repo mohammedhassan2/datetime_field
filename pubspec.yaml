@@ -1,6 +1,6 @@
 name: smart_datetime_input
 description: A smart, segmented, and editable text field for handling Date, Time, and DateTime input in Flutter. Supports validation, auto-jump, pasting, and custom localization.
-version: 0.0.3
+version: 0.0.4
 homepage: https://github.com/mohammedhassan2/smart_datetime_input
 repository: https://github.com/mohammedhassan2/smart_datetime_input
 issue_tracker: https://github.com/mohammedhassan2/smart_datetime_input/issues

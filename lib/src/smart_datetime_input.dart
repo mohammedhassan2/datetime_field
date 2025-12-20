@@ -87,7 +87,8 @@ class DateTimeLabels {
           hintMinute == other.hintMinute;
 
   @override
-  int get hashCode => Object.hash(hintDay, hintMonth, hintYear, hintHour, hintMinute);
+  int get hashCode =>
+      Object.hash(hintDay, hintMonth, hintYear, hintHour, hintMinute);
 }
 
 /// An [InheritedWidget] that provides global configuration for [SmartDateTimeField] widgets.
@@ -97,7 +98,8 @@ class SmartDateTimeFieldTheme extends InheritedWidget {
   /// The labels to be used by descendant [SmartDateTimeField] widgets.
   final DateTimeLabels labels;
 
-  const SmartDateTimeFieldTheme({super.key, required this.labels, required super.child});
+  const SmartDateTimeFieldTheme(
+      {super.key, required this.labels, required super.child});
 
   /// Retrieves the nearest [DateTimeLabels] from the widget tree, if available.
   static DateTimeLabels? of(BuildContext context) {
@@ -119,6 +121,17 @@ class SmartDateTimeFieldTheme extends InheritedWidget {
 ///
 /// It supports validation, custom formatting, localization, and pasting.
 class SmartDateTimeField extends FormField<DateTime> {
+  /// A custom widget displayed between date segments (e.g., Day - Month - Year).
+  ///
+  /// If provided, this widget takes precedence over the [dateSeparator] string.
+  /// Use this to display [Icon]s, [SizedBox] (empty space), or decorative lines.
+  final Widget? dateSeparatorWidget;
+
+  /// A custom widget displayed between time segments (Hour : Minute).
+  ///
+  /// If provided, this widget takes precedence over the [timeSeparator] string.
+  final Widget? timeSeparatorWidget;
+
   /// Creates a [SmartDateTimeField].
   ///
   /// The [mode] parameter is required and determines whether the field handles
@@ -142,6 +155,8 @@ class SmartDateTimeField extends FormField<DateTime> {
     DateFieldOrder dateOrder = DateFieldOrder.dmy,
     String dateSeparator = '/',
     String timeSeparator = ':',
+    this.dateSeparatorWidget,
+    this.timeSeparatorWidget,
     DateTimeLabels? labels,
     AutovalidateMode? autovalidateMode,
   }) : super(
@@ -164,12 +179,17 @@ class SmartDateTimeField extends FormField<DateTime> {
               dateOrder: dateOrder,
               dateSeparator: dateSeparator,
               timeSeparator: timeSeparator,
+              dateSeparatorWidget: dateSeparatorWidget,
+              timeSeparatorWidget: timeSeparatorWidget,
               labels: labels,
             );
           },
         );
 }
 
+/// The internal implementation widget for [SmartDateTimeField].
+///
+/// Handles the focus logic, text controllers, and rendering of segments.
 class SmartDateTimeFieldBody extends StatefulWidget {
   final DateTimeMode mode;
   final FormFieldState<DateTime> state;
@@ -187,6 +207,8 @@ class SmartDateTimeFieldBody extends StatefulWidget {
   final DateFieldOrder dateOrder;
   final String dateSeparator;
   final String timeSeparator;
+  final Widget? dateSeparatorWidget;
+  final Widget? timeSeparatorWidget;
   final DateTimeLabels? labels;
 
   const SmartDateTimeFieldBody({
@@ -207,14 +229,16 @@ class SmartDateTimeFieldBody extends StatefulWidget {
     required this.dateOrder,
     required this.dateSeparator,
     required this.timeSeparator,
+    this.dateSeparatorWidget,
+    this.timeSeparatorWidget,
     this.labels,
   });
 
   @override
-  SmartDateTimeFieldBodyState createState() => SmartDateTimeFieldBodyState();
+  State<SmartDateTimeFieldBody> createState() => _SmartDateTimeFieldBodyState();
 }
 
-class SmartDateTimeFieldBodyState extends State<SmartDateTimeFieldBody> {
+class _SmartDateTimeFieldBodyState extends State<SmartDateTimeFieldBody> {
   static const int _idxDay = 0;
   static const int _idxMonth = 1;
   static const int _idxYear = 2;
@@ -226,7 +250,9 @@ class SmartDateTimeFieldBodyState extends State<SmartDateTimeFieldBody> {
   bool _isFocused = false;
 
   DateTimeLabels get _effectiveLabels {
-    return widget.labels ?? SmartDateTimeFieldTheme.of(context) ?? const DateTimeLabels();
+    return widget.labels ??
+        SmartDateTimeFieldTheme.of(context) ??
+        const DateTimeLabels();
   }
 
   @override
@@ -315,7 +341,12 @@ class SmartDateTimeFieldBodyState extends State<SmartDateTimeFieldBody> {
           result = DateTime(now.year, now.month, now.day, h, min);
         }
       } else {
-        if (y != null && m != null && d != null && h != null && min != null && y > 1000) {
+        if (y != null &&
+            m != null &&
+            d != null &&
+            h != null &&
+            min != null &&
+            y > 1000) {
           result = DateTime(y, m, d, h, min);
         }
       }
@@ -431,7 +462,8 @@ class SmartDateTimeFieldBodyState extends State<SmartDateTimeFieldBody> {
   }
 
   double _calculateWidth(String text, TextStyle? style) {
-    final effectiveStyle = style ?? Theme.of(context).textTheme.bodyLarge ?? const TextStyle();
+    final effectiveStyle =
+        style ?? Theme.of(context).textTheme.bodyLarge ?? const TextStyle();
 
     final textPainter = TextPainter(
       text: TextSpan(text: text, style: effectiveStyle),
@@ -508,12 +540,31 @@ class SmartDateTimeFieldBodyState extends State<SmartDateTimeFieldBody> {
       onPaste: _handlePaste,
     );
 
-    final separator = Text(widget.dateSeparator, style: separatorStyle);
+    final separator = widget.dateSeparatorWidget ??
+        Text(widget.dateSeparator, style: separatorStyle);
 
     return switch (widget.dateOrder) {
-      DateFieldOrder.dmy => [dayField, separator, monthField, separator, yearField],
-      DateFieldOrder.mdy => [monthField, separator, dayField, separator, yearField],
-      DateFieldOrder.ymd => [yearField, separator, monthField, separator, dayField],
+      DateFieldOrder.dmy => [
+          dayField,
+          separator,
+          monthField,
+          separator,
+          yearField
+        ],
+      DateFieldOrder.mdy => [
+          monthField,
+          separator,
+          dayField,
+          separator,
+          yearField
+        ],
+      DateFieldOrder.ymd => [
+          yearField,
+          separator,
+          monthField,
+          separator,
+          dayField
+        ],
     };
   }
 
@@ -531,7 +582,10 @@ class SmartDateTimeFieldBodyState extends State<SmartDateTimeFieldBody> {
 
     Widget? buildSuffix() {
       List<Widget> icons = [];
-      if (widget.clearable && widget.state.value != null && widget.enabled && !widget.readOnly) {
+      if (widget.clearable &&
+          widget.state.value != null &&
+          widget.enabled &&
+          !widget.readOnly) {
         icons.add(
           IconButton(
             icon: const Icon(Icons.close, size: 20, color: Colors.grey),
@@ -577,14 +631,17 @@ class SmartDateTimeFieldBodyState extends State<SmartDateTimeFieldBody> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (widget.mode != DateTimeMode.time)
-                ..._buildDateSegments(style, separatorStyle, hintStyle, areFieldsReadOnly),
+                ..._buildDateSegments(
+                    style, separatorStyle, hintStyle, areFieldsReadOnly),
               if (widget.mode == DateTimeMode.dateTime) Container(width: 12),
               if (widget.mode != DateTimeMode.date) ...[
                 _SegmentField(
                   controller: _controllers[_idxHour],
                   focusNode: _focusNodes[_idxHour],
                   nextFocus: _focusNodes[_idxMin],
-                  prevFocus: widget.mode == DateTimeMode.dateTime ? _focusNodes[_idxYear] : null,
+                  prevFocus: widget.mode == DateTimeMode.dateTime
+                      ? _focusNodes[_idxYear]
+                      : null,
                   width: hourWidth,
                   hint: labels.hintHour,
                   jumpLimit: 2,
@@ -595,7 +652,8 @@ class SmartDateTimeFieldBodyState extends State<SmartDateTimeFieldBody> {
                   onChanged: _propagateChange,
                   onPaste: _handlePaste,
                 ),
-                Text(widget.timeSeparator, style: separatorStyle),
+                widget.timeSeparatorWidget ??
+                    Text(widget.timeSeparator, style: separatorStyle),
                 _SegmentField(
                   controller: _controllers[_idxMin],
                   focusNode: _focusNodes[_idxMin],
@@ -632,7 +690,8 @@ class SmartDateTimeFieldBodyState extends State<SmartDateTimeFieldBody> {
       );
       if (time != null) {
         final now = DateTime.now();
-        pickedDate = DateTime(now.year, now.month, now.day, time.hour, time.minute);
+        pickedDate =
+            DateTime(now.year, now.month, now.day, time.hour, time.minute);
       }
     } else {
       final date = await showDatePicker(
@@ -642,6 +701,7 @@ class SmartDateTimeFieldBodyState extends State<SmartDateTimeFieldBody> {
         lastDate: widget.lastDate ?? DateTime(2100),
         helpText: labels.tooltipPick,
       );
+      if (!mounted) return;
       if (date != null) {
         if (widget.mode == DateTimeMode.dateTime) {
           if (!mounted) return;
@@ -651,7 +711,8 @@ class SmartDateTimeFieldBodyState extends State<SmartDateTimeFieldBody> {
             helpText: labels.tooltipPick,
           );
           if (time != null) {
-            pickedDate = DateTime(date.year, date.month, date.day, time.hour, time.minute);
+            pickedDate = DateTime(
+                date.year, date.month, date.day, time.hour, time.minute);
           }
         } else {
           pickedDate = date;
@@ -770,7 +831,8 @@ class _SegmentField extends StatelessWidget {
               final digit = int.tryParse(val);
               if (digit != null && digit > jumpLimit!) {
                 controller.text = val.padLeft(maxLen, '0');
-                controller.selection = TextSelection.collapsed(offset: controller.text.length);
+                controller.selection =
+                    TextSelection.collapsed(offset: controller.text.length);
                 if (nextFocus != null) nextFocus!.requestFocus();
               }
             }
