@@ -75,6 +75,28 @@ class _ExampleHomeState extends State<ExampleHome> {
               ),
 
               const SizedBox(height: 30),
+              
+              // ---------------------------------------------------------
+              // 5. Custom Separators (New Feature)
+              // ---------------------------------------------------------
+              const SectionTitle("5. Custom Widget Separators (New!)"),
+              SmartDateTimeField(
+                mode: DateTimeMode.date,
+                // ميزة الفواصل المخصصة التي أضفتها
+                dateSeparatorWidget: const Icon(
+                  Icons.arrow_right_alt,
+                  color: Colors.teal,
+                  size: 20,
+                ),
+                decoration: const InputDecoration(
+                  labelText: 'Travel Date',
+                  helperText: 'Using Icons as separators',
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.flight_takeoff),
+                ),
+              ),
+
+              const SizedBox(height: 40),
 
               // ---------------------------------------------------------
               // 2. Validation & Time (Required)
@@ -183,11 +205,7 @@ class SectionTitle extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 10),
       child: Text(
         title,
-        style: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.bold,
-          color: Colors.black87,
-        ),
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.black87),
       ),
     );
   }
