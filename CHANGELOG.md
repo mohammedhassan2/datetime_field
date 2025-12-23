@@ -1,3 +1,6 @@
+## 0.0.5
+* Improved documentation and corrected badges.
+
 ## 0.0.4
 
 * **New Feature:** Added `dateSeparatorWidget` and `timeSeparatorWidget` parameters to allow using custom widgets (like Icons or SizedBox) between segments instead of simple strings.
